@@ -396,29 +396,39 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                       child: Row(children: [
                         Icon(Icons.check_circle, color: c.needsManualFallback ? Colors.orange : Colors.green, size: 18),
                         const SizedBox(width: 8),
-                        Expanded(child: Text("ID: ${c.idCliente} | ONU: ${c.serialOnu} | Señal: ${c.senalDbm} dBm", style: const TextStyle(fontSize: 13))),
+                        Expanded(
+                          child: Text(
+                            "ID: ${c.idCliente} | ONU: ${c.serialOnu} | Señal: ${c.senalDbm} dBm | ${(c.confidence * 100).toStringAsFixed(0)}%",
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                        ),
                       ]),
                     )),
+                  ],
+                  if (_capturasTicket.any((c) => c.needsManualFallback)) ...[
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: _tomarFoto,
+                      icon: const Icon(Icons.camera_alt),
+                      label: const Text("Tomar fotos manuales"),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
+                    ),
                   ],
                   const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: () => _barridoVideo(useVideoRecording: false),
-                      icon: const Icon(Icons.videocam),
-                      label: Text(_capturasTicket.isEmpty ? "Iniciar barrido vídeo OCR" : "Nuevo barrido"),
-                      style: FilledButton.styleFrom(backgroundColor: Colors.deepPurple.shade700, minimumSize: const Size(double.infinity, 52)),
+                      onPressed: () => _barridoVideo(useVideoRecording: true),
+                      icon: const Icon(Icons.videocam, size: 28),
+                      label: const Text("Grabar Vídeo Barrido (15-20s)"),
+                      style: FilledButton.styleFrom(backgroundColor: Colors.deepPurple.shade700, minimumSize: const Size(double.infinity, 60)),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: () => _barridoVideo(useVideoRecording: true),
-                      icon: const Icon(Icons.movie_creation, size: 20),
-                      label: const Text("Grabar vídeo en vez de fotos"),
-                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                    ),
+                  TextButton.icon(
+                    onPressed: () => _barridoVideo(useVideoRecording: false),
+                    icon: const Icon(Icons.photo_camera, size: 20),
+                    label: const Text("Barrido con fotos"),
                   ),
                 ],
               ),

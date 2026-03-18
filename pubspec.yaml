@@ -1,7 +1,7 @@
 name: ftth_tecnico_app
 description: FTTH Tech Pro - App para técnicos con LLM genérico (Groq/OpenAI/Ollama) + backend real
 publish_to: 'none'
-version: 1.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.2.0 <4.0.0'

@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import '../core/services/api_service.dart';
 
-class GrokChatFloating extends StatefulWidget {
-  const GrokChatFloating({super.key});
+class LlmChatFloating extends StatefulWidget {
+  const LlmChatFloating({super.key});
   @override
-  State<GrokChatFloating> createState() => _GrokChatFloatingState();
+  State<LlmChatFloating> createState() => _LlmChatFloatingState();
 }
 
-class _GrokChatFloatingState extends State<GrokChatFloating> {
+class _LlmChatFloatingState extends State<LlmChatFloating> {
   final TextEditingController _controller = TextEditingController();
-  final List<String> _mensajes = ["¡Hola técnico! Soy Grok ISP. ¿Qué incidencia tienes hoy?"];
+  final List<String> _mensajes = [
+    "¡Hola técnico! Soy el Asistente IA. ¿Qué incidencia tienes hoy?"
+  ];
 
   void _enviarMensaje() async {
     if (_controller.text.isEmpty) return;
@@ -21,7 +23,7 @@ class _GrokChatFloatingState extends State<GrokChatFloating> {
 
     final respuesta = await ApiService.diagnosticarOnt("DEMO");
     setState(() {
-      _mensajes.add("Grok ISP: $respuesta");
+      _mensajes.add("Asistente IA: $respuesta");
     });
   }
 
@@ -38,7 +40,10 @@ class _GrokChatFloatingState extends State<GrokChatFloating> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                const Text("Grok ISP - Asistente en vivo", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                const Text(
+                  "Asistente IA - Diagnóstico en vivo",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
                 Expanded(
                   child: ListView.builder(
                     itemCount: _mensajes.length,
@@ -50,8 +55,18 @@ class _GrokChatFloatingState extends State<GrokChatFloating> {
                 ),
                 Row(
                   children: [
-                    Expanded(child: TextField(controller: _controller, decoration: const InputDecoration(hintText: "Pregunta a Grok..."))),
-                    IconButton(icon: const Icon(Icons.send), onPressed: _enviarMensaje),
+                    Expanded(
+                      child: TextField(
+                        controller: _controller,
+                        decoration: const InputDecoration(
+                          hintText: "Pregunta al asistente...",
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.send),
+                      onPressed: _enviarMensaje,
+                    ),
                   ],
                 ),
               ],

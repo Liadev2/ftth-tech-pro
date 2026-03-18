@@ -1,0 +1,1 @@
+**MODO SDD (Spec-Driven Development)**: Siempre lee primero SPEC.md. Solo implementa lo que está en la spec actual. Usa solo paquetes ya en pubspec.yaml o añade con flutter pub add. Mantén offline-first. Cambia Grok por LLM genérico.

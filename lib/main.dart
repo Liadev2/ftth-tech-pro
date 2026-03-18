@@ -1,70 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'models/ticket.dart';
+import 'models/video_capture.dart';
+import 'screens/home_screen.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(TicketAdapter());
+  Hive.registerAdapter(VideoCaptureAdapter());
+  await Hive.openBox<Ticket>('tickets');
+
   await Supabase.initialize(
-    url: "https://ftth-tecnico-pro.supabase.co",           // ← PEGUE SU URL REAL AQUÍ
-    anonKey: "ucvxkihyocjqnwsioedb",                   // ← PEGUE SU ANON KEY REAL AQUÍ
+    url: "https://ftth-tecnico-pro.supabase.co",
+    anonKey: "ucvxkihyocjqnwsioedb",
   );
-  runApp(const WebAdminApp());
+
+  runApp(const FtthTecnicoApp());
 }
 
-class WebAdminApp extends StatelessWidget {
-  const WebAdminApp({super.key});
+/// App técnicos FTTH. SPEC 3.1: Offline-first con Hive + Sync Supabase.
+class FtthTecnicoApp extends StatelessWidget {
+  const FtthTecnicoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'FTTH Tech Pro - Panel Admin',
+      title: 'FTTH Tech Pro',
       debugShowCheckedModeBanner: false,
-      home: const AdminDashboard(),
-    );
-  }
-}
-
-class AdminDashboard extends StatefulWidget {
-  const AdminDashboard({super.key});
-
-  @override
-  State<AdminDashboard> createState() => _AdminDashboardState();
-}
-
-class _AdminDashboardState extends State<AdminDashboard> {
-  List<Map<String, dynamic>> tickets = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _cargarTickets();
-  }
-
-  Future<void> _cargarTickets() async {
-    final response = await Supabase.instance.client
-        .from('tickets')
-        .select()
-        .order('created_at', ascending: false);
-    setState(() => tickets = List<Map<String, dynamic>>.from(response));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Panel Admin - FTTH Tech Pro')),
-      body: ListView.builder(
-        itemCount: tickets.length,
-        itemBuilder: (context, i) {
-          final t = tickets[i];
-          return ListTile(
-            title: Text(t['tipo'] ?? 'Sin tipo'),
-            subtitle: Text('${t['cliente']} - ${t['direccion']}'),
-            trailing: Text(t['estado'] ?? ''),
-          );
-        },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _cargarTickets,
-        child: const Icon(Icons.refresh),
-      ),
+      home: const HomeScreen(),
     );
   }
 }

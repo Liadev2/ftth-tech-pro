@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:hive/hive.dart';
 
 part 'ticket.g.dart';
@@ -31,6 +32,9 @@ class Ticket extends HiveObject {
   @HiveField(8)
   List<String> fotos;
 
+  @HiveField(9)
+  String formDataJson;
+
   Ticket({
     required this.id,
     required this.tipo,
@@ -41,9 +45,23 @@ class Ticket extends HiveObject {
     this.estado = "Pendiente",
     this.notas,
     this.fotos = const [],
+    this.formDataJson = '{}',
   });
 
-  // Método necesario para Supabase
+  Map<String, dynamic> get formData {
+    if (formDataJson.isEmpty) return {};
+    try {
+      return Map<String, dynamic>.from(jsonDecode(formDataJson) as Map);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  set formData(Map<String, dynamic> v) {
+    formDataJson = jsonEncode(v);
+  }
+
+  // Método necesario para Supabase (sync offline 3.1)
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -55,6 +73,8 @@ class Ticket extends HiveObject {
       'estado': estado,
       'notas': notas,
       'fotos': fotos,
+      'formData': formData,
+      'formDataJson': formDataJson,
     };
   }
 

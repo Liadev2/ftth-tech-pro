@@ -1,5 +1,5 @@
 name: ftth_tecnico_app
-description: FTTH Tech Pro - App para técnicos con IA Grok + backend real
+description: FTTH Tech Pro - App para técnicos con LLM genérico (Groq/OpenAI/Ollama) + backend real
 publish_to: 'none'
 version: 1.1.0+1
 
@@ -10,12 +10,13 @@ dependencies:
   flutter:
     sdk: flutter
   geolocator: ^13.0.1
+  geocoding: ^4.0.0
   permission_handler: ^11.3.1
   image_picker: ^1.1.2
   url_launcher: ^6.3.1
   fluttertoast: ^8.2.8
   uuid: ^4.5.0
-  intl: ^0.19.0
+  intl: ^0.20.2
   google_fonts: ^6.2.1
   http: ^1.2.2
   hive: ^2.2.3
@@ -24,7 +25,15 @@ dependencies:
   speech_to_text: ^7.3.0
   path_provider: ^2.1.4
   pdf: ^3.11.1
+  flutter_form_builder: ^10.3.0
+  form_builder_validators: ^11.0.0
+  crypto: ^3.0.3
   supabase_flutter: ^2.6.0
+  camera: ^0.11.0
+  video_player: ^2.9.2
+  tflite_flutter: ^0.10.4
+  google_mlkit_text_recognition: ^0.13.0
+  video_thumbnail: ^0.5.6
 dev_dependencies:
   flutter_test:
     sdk: flutter

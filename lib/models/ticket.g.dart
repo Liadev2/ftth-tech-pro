@@ -26,13 +26,14 @@ class TicketAdapter extends TypeAdapter<Ticket> {
       estado: fields[6] as String,
       notas: fields[7] as String?,
       fotos: (fields[8] as List).cast<String>(),
+      formDataJson: (fields[9] as String?) ?? '{}',
     );
   }
 
   @override
   void write(BinaryWriter writer, Ticket obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -50,7 +51,9 @@ class TicketAdapter extends TypeAdapter<Ticket> {
       ..writeByte(7)
       ..write(obj.notas)
       ..writeByte(8)
-      ..write(obj.fotos);
+      ..write(obj.fotos)
+      ..writeByte(9)
+      ..write(obj.formDataJson);
   }
 
   @override

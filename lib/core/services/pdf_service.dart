@@ -27,8 +27,15 @@ class PdfService {
             pw.SizedBox(height: 20),
             pw.Text('Material recomendado:'),
             ...ticket.materialRecomendado.map((m) => pw.Text('• $m')),
-            if (ticket.notas != null && ticket.notas!.isNotEmpty)
+            if (ticket.formData.isNotEmpty) ...[
+              pw.SizedBox(height: 12),
+              pw.Text('Datos incidencia:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+              ...ticket.formData.entries.map((e) => pw.Text('  ${e.key}: ${e.value}')),
+            ],
+            if (ticket.notas != null && ticket.notas!.isNotEmpty) ...[
+              pw.SizedBox(height: 12),
               pw.Text('Notas: ${ticket.notas}'),
+            ],
             pw.SizedBox(height: 30),
             pw.Text('Firma cliente: ___________________________'),
             pw.Text('Fecha: ${DateTime.now().toString().substring(0, 16)}'),

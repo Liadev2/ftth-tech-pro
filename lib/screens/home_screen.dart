@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../models/ticket.dart';
 import 'ticket_detail_screen.dart';
 import '../core/services/hive_service.dart';
+import '../core/services/agente_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,6 +13,31 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  bool _isLoadingAssign = false;
+
+  Future<void> _fetchAssignedTickets() async {
+    setState(() => _isLoadingAssign = true);
+    try {
+      final count = await AgenteService.fetchAssignedTickets();
+      if (mounted) {
+        setState(() {});
+        if (count > 0) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('$count ticket(s) asignado(s) por cercanía')),
+          );
+        }
+      }
+    } finally {
+      if (mounted) setState(() => _isLoadingAssign = false);
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchAssignedTickets();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,7 +49,14 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 32,
             ),
             const SizedBox(width: 12),
-            const Text('FTTH Tech Pro', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Expanded(child: Text('FTTH Tech Pro', style: TextStyle(fontWeight: FontWeight.bold))),
+            IconButton(
+              icon: _isLoadingAssign
+                  ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.refresh),
+              onPressed: _isLoadingAssign ? null : _fetchAssignedTickets,
+              tooltip: 'Asignar tickets por cercanía',
+            ),
           ],
         ),
       ),
